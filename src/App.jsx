@@ -18,7 +18,7 @@ function Entry({ x, i = 0, reveal = true }) {
   return (
     <div className="card" {...p}>
       <div className="hd"><div><h3>{x[0]}</h3><small>{x[1]}</small></div><span className={`dt${x[3] ? ' cu' : ''}`}>{x[2]}</span></div>
-      <p><Html h={x[4]} /></p>
+      {x[4] && <p><Html h={x[4]} /></p>}
       <Tags a={x[5]} />
     </div>
   )
@@ -215,6 +215,7 @@ export default function App() {
           <div className="acts">
             <a className="btn p" href="#contact">Get in touch <Arrow /></a>
             <a className="btn" href="#projects">View my work</a>
+            <a className="btn" href={`${import.meta.env.BASE_URL}John_Lloyd_Timan_Resume.pdf`} download>Download résumé</a>
           </div>
           <div className="stats">{C.ST.map(s => <Stat key={s[2]} s={s} />)}</div>
           </div>
@@ -224,7 +225,7 @@ export default function App() {
         </div></section>
 
         <section className="s" id="about"><div className="wrap">
-          <h2 className="h2" data-a="up">The person behind the pixels</h2>
+          <h2 className="h2" data-a="up">About me</h2>
           <div className="ab">
             <div className="card big" data-a="left">
               <h3>My story</h3>
@@ -238,34 +239,29 @@ export default function App() {
         </div></section>
 
         <section className="s" id="experience"><div className="wrap">
-          <h2 className="h2" data-a="up">Where I’ve put the work in</h2>
+          <h2 className="h2" data-a="up">Project experience</h2>
           <div className="tl" ref={tl}>{C.EXP.map(x => <article key={x[0]} data-a="up"><Entry x={x} reveal={false} /></article>)}</div>
         </div></section>
 
         <section className="s" id="skills"><div className="wrap">
-          <h2 className="h2" data-a="up">Tools I reach for</h2>
+          <h2 className="h2" data-a="up">Skills</h2>
           <div className="sk">
             {C.SK.map((g, i) => (
               <div className="card" data-a="zoom" style={{ '--d': `${i * 0.1}s` }} key={g[0]}>
                 <h3>{g[0]}</h3>
-                {g[1].map((r, j) => (
-                  <div className="row" style={{ '--d': `${0.2 + j * 0.12}s` }} key={r[0]}>
-                    <span>{r[0]}</span><i style={{ '--w': `${r[1]}%` }} role="img" aria-label={`${r[1]} percent`} /><em>{r[1]}%</em>
-                  </div>
-                ))}
+                <Tags a={g[1].map(r => r[0])} />
               </div>
             ))}
-            <div className="card" data-a="zoom" style={{ '--d': '.3s' }}><h3>Soft skills</h3><ul className="soft">{C.SOFT.map(s => <li key={s}>{s}</li>)}</ul></div>
+            <div className="card" data-a="zoom" style={{ '--d': '.3s' }}><h3>Professional skills</h3><ul className="soft">{C.SOFT.map(s => <li key={s}>{s}</li>)}</ul></div>
           </div>
         </div></section>
 
         <section className="s" id="education"><div className="wrap">
-          <h2 className="h2" data-a="up">Education &amp; training</h2>
+          <h2 className="h2" data-a="up">Education and training</h2>
           <div className="ed">{C.ED.map((x, i) => <Entry key={x[0]} x={x} i={i} />)}</div>
           <h3 className="sub" data-a="up">Certifications</h3>
           <div className="cert">
             {C.CERT.map((c, i) => <div className="card" data-a="up" style={{ '--d': `${i * 0.1}s` }} key={c[0]}><strong>{c[0]}</strong><span>{c[1]}</span></div>)}
-            <a className="card" href="#contact" data-a="up" style={{ '--d': '.2s', borderStyle: 'dashed' }}><strong>Add certification</strong><span>Contact to update</span></a>
           </div>
         </div></section>
 
@@ -274,17 +270,17 @@ export default function App() {
           <div className="pj">{C.PJ.map((p, i) => (
             <article className="card" data-a="zoom" style={{ '--d': `${(i % 2) * 0.12}s` }} key={p[0]}>
               <div className="th" style={{ '--g': `linear-gradient(135deg,${p[3]})` }} />
-              <div className="pb"><h3>{p[0]}</h3><p>{p[1]}</p><Tags a={p[2]} /></div>
+              <div className="pb"><h3>{p[0]}</h3><p>{p[1]}</p><Tags a={p[2]} />{p[4] && <a className="btn" href={p[4]} target="_blank" rel="noopener" aria-label={`Open ${p[0]}`}>Open live site</a>}</div>
             </article>
           ))}</div>
         </div></section>
 
         <section className="s" id="contact"><div className="wrap">
-          <h2 className="h2" data-a="up">Let’s build something together</h2>
+          <h2 className="h2" data-a="up">Contact me</h2>
           <div className="ct">
             <div className="card" data-a="left">
               <h3>Let’s connect</h3>
-              <p>I’m open to internships, freelance projects and collaborations. Reach out and I’ll reply soon.</p>
+              <p>I’m looking for an internship. You can reach me by email, phone or this form.</p>
               <ul>{C.CT.map(c => <li key={c[0]}><div><small>{c[0]}</small><CtVal c={c} /></div></li>)}</ul>
               <div className="soc">{C.SOCIAL.map(x => <a key={x[0]} href={x[1]} aria-label={x[0]} {...(x[1] !== '#' ? { target: '_blank', rel: 'noopener' } : {})}>{x[0]}</a>)}</div>
             </div>

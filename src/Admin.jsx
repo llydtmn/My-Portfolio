@@ -15,7 +15,7 @@ const SPEC = {
   SOFT: { t: 'Soft skills', list: 'Skill' },
   ED: { t: 'Education', cols: ['Program', 'School', 'Period', 'Current|bool', 'Description|area', 'Tags|tags'] },
   CERT: { t: 'Certifications', cols: ['Name', 'Details'] },
-  PJ: { t: 'Projects', cols: ['Title', 'Description|area', 'Tags|tags', 'Thumbnail colours (two hex codes, comma-separated)'] },
+  PJ: { t: 'Projects', cols: ['Title', 'Description|area', 'Tags|tags', 'Thumbnail colours (two hex codes, comma-separated)', 'Live link (https://…)'] },
   CT: { t: 'Contact details', cols: ['Label (Email, Phone, Location, Website)', 'Value'] },
   ST: { t: 'Hero stats', cols: ['Number|num', 'Suffix (+, rd…)', 'Label'] },
   SOCIAL: { t: 'Social links', cols: ['Name', 'URL (use # to hide the link target)'] },
@@ -162,7 +162,7 @@ function Dash() {
   }
   const exportJson = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' })); a.download = 'portfolio-content.json'; a.click() }
   const importJson = f => f && f.text().then(t => { try { setDraft(merge(JSON.parse(t))); setMsg('Imported. Review it, then press Save.') } catch { setMsg('That file is not valid JSON.') } })
-  const tabs = [...KEYS.map(k => [k, SPEC[k].t]), ['INBOX', 'Messages'], ['BACKUP', 'Backup']]
+  const tabs = [...KEYS.filter(k => SPEC[k]).map(k => [k, SPEC[k].t]), ['INBOX', 'Messages'], ['BACKUP', 'Backup']]
 
   return (
     <div className="adm">

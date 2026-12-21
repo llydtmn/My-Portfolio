@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import * as D from './data'
 
-export const KEYS = ['HERO', 'ABOUT', 'FACTS', 'INT', 'EXP', 'SK', 'SOFT', 'ED', 'CERT', 'PJ', 'CT', 'ST', 'SOCIAL']
+export const KEYS = ['HERO', 'ABOUT', 'FACTS', 'INT', 'EXP', 'SK', 'SOFT', 'ED', 'CERT', 'PJ', 'CT', 'ST', 'SOCIAL', 'VERSION']
 export const DEFAULTS = Object.fromEntries(KEYS.map(k => [k, D[k]]))
-export const merge = d => ({ ...DEFAULTS, ...(d || {}), HERO: { ...DEFAULTS.HERO, ...(d?.HERO || {}) } })
+// Saved content older than this version is ignored, so outdated text can't override data.js.
+export const merge = saved => { const d = saved?.VERSION === D.VERSION ? saved : null; return ({ ...DEFAULTS, ...(d || {}), HERO: { ...DEFAULTS.HERO, ...(d?.HERO || {}) } }) }
 
 // Public site: show built-in content instantly, then swap in what you saved from the dashboard.
 export function useContent() {
